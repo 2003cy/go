@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting…</title>
+<script src="/go/config.js"></script>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; color: #333; display: grid; place-items: center; min-height: 90vh; margin: 0; }
+  p { font-size: 15px; }
+  a { color: #1e3c6e; }
+</style>
+</head>
+<body>
+<p id="msg">Redirecting…</p>
+<script>
+(function () {
+  var cfg = window.GO_CONFIG || {};
+  // Path after /go/, without trailing slash, e.g. "clear-psu"
+  var name = location.pathname.replace(/^\/go\/?/, "").replace(/\/+$/, "").toLowerCase();
+
+  function count(path) {
+    if (!cfg.goatcounter) return;
+    try {
+      var img = new Image();
+      img.src = "https://" + cfg.goatcounter + ".goatcounter.com/count" +
+        "?p=" + encodeURIComponent("/" + path) +
+        "&r=" + encodeURIComponent(document.referrer || "") +
+        "&s=" + encodeURIComponent(screen.width + "," + screen.height + "," + (window.devicePixelRatio || 1)) +
+        "&rnd=" + Math.random().toString(36).slice(2);
+    } catch (e) {}
+  }
+
+  function go(url) {
+    // Give the counting request a moment to leave before navigating away.
+    setTimeout(function () { location.replace(url); }, cfg.goatcounter ? 300 : 0);
+  }
+
+  fetch("/go/links.json", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (links) {
+      var target = name && name.charAt(0) !== "_" ? links[name] : null;
+      if (target) {
+        count(name);
+        var a = document.getElementById("msg");
+        a.innerHTML = 'Redirecting to <a href="' + target + '">' + target.replace(/^https?:\/\//, "").slice(0, 60) + "</a>…";
+        go(target);
+      } else {
+        count("unknown/" + (name || "root"));
+        go(cfg.fallback || "https://2003cy.github.io/");
+      }
+    })
+    .catch(function () { location.replace(cfg.fallback || "https://2003cy.github.io/"); });
+})();
+</script>
+</body>
+</html>

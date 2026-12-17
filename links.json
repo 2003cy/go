@@ -1,0 +1,11 @@
+{
+  "_comment": "Short name -> target URL. Edit one line here to change where a link goes. Visit https://2003cy.github.io/go/<name>.",
+  "clear":         "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "clear-psu":     "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "clear-ucl":     "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "clear-ed":      "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "clear-kapteyn": "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "clear-dawn":    "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "clear-rtg":     "https://drive.google.com/file/d/1yLkVC-4sT6FFLGBzuz0Wq7-SRivWADAS/view?usp=sharing",
+  "neurips":       "https://arxiv.org/abs/2610.31078"
+}
